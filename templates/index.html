@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f4f7ff;
+            border-left: 5px solid #667eea;
+            border-radius: 6px;
+        }
+
+        .best {
+            color: #2f855a;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🏠 Dự đoán giá nhà</h2>
+
+    <form method="post">
+        <label>Diện tích</label>
+        <input name="area" required>
+
+        <label>Số phòng</label>
+        <input name="rooms" required>
+
+        <label>Số tầng</label>
+        <input name="floors" required>
+
+        <label>Khu vực</label>
+        <select name="district">
+            <option value="A">A - Trung tâm</option>
+            <option value="B">B - Trung bình</option>
+            <option value="C">C - Xa</option>
+        </select>
+
+        <button type="submit">Dự đoán</button>
+    </form>
+
+    {% if result.error %}
+        <p class="error">{{ result.error }}</p>
+    {% endif %}
+
+    {% if result and not result.error %}
+        <div class="result">
+            <h3>Kết quả</h3>
+
+            <p><b>KNN:</b> {{ result.knn }}</p>
+
+            <p class="{% if best == result.bayes %}best{% endif %}">
+                Bayes: {{ result.bayes }}
+            </p>
+
+            <p class="{% if best == result.id3 %}best{% endif %}">
+                ID3: {{ result.id3 }}
+            </p>
+
+            <p class="{% if best == result.rule %}best{% endif %}">
+                Rule: {{ result.rule }}
+            </p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
