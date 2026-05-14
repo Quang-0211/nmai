@@ -25,8 +25,6 @@ def load_data(file_path):
             row['rooms'] = int(row['rooms'])
             row['floors'] = int(row['floors'])
             row['price'] = float(row['price'])
-
-            # 🔥 QUAN TRỌNG cho ID3
             row['area_cat'] = categorize_area(row['area'])
             row['rooms_cat'] = categorize_rooms(row['rooms'])
 

@@ -1,125 +1,366 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>House Price AI</title>
+
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            margin: 0;
-        }
+      * {
+        box-sizing: border-box;
+      } /* Đảm bảo padding không làm tràn khung */
 
-        .container {
-            width: 420px;
-            margin: 80px auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #d7d8dc, #d2c6de);
+        margin: 0;
+        min-height: 100vh;
+      }
 
-        h2 {
-            text-align: center;
-        }
+      .container {
+        width: 90%;
+        max-width: 450px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
 
-        label {
-            font-weight: 600;
-            margin-top: 10px;
-            display: block;
-        }
+      h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+      }
 
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
+      label {
+        font-weight: 600;
+        margin-top: 15px;
+        display: block;
+        color: #555;
+      }
 
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        outline: none;
+        transition: border 0.3s;
+      }
 
-        button:hover {
-            background: #5a67d8;
-        }
+      input:focus {
+        border-color: #667eea;
+      }
 
-        .result {
-            margin-top: 25px;
-            padding: 15px;
-            background: #f4f7ff;
-            border-left: 5px solid #667eea;
-            border-radius: 6px;
-        }
+      button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.1s;
+      }
 
-        .best {
-            color: #2f855a;
-            font-weight: bold;
-        }
+      button:hover {
+        background: #5a67d8;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
 
-        .error {
-            color: red;
-            margin-top: 10px;
+      .result {
+        margin-top: 25px;
+        padding: 20px;
+        background: #f8faff;
+        border-left: 6px solid #667eea;
+        border-radius: 8px;
+      }
+
+      .best {
+        color: #2f855a;
+        font-weight: bold;
+        border: 1px dashed #2f855a;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+      .error {
+        color: #e53e3e;
+        margin-top: 10px;
+        font-weight: 500;
+      }
+
+      /* ================= CHATBOT ================= */
+
+      #chat-button {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 60px;
+        height: 60px;
+        background: #667eea;
+        color: white;
+        font-size: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        transition: transform 0.3s;
+      }
+
+      #chat-button:hover {
+        transform: rotate(15deg) scale(1.1);
+      }
+
+      #chat-box {
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        width: 320px;
+        height: 450px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
         }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      #chat-header {
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      #chat-area {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f9f9f9;
+      }
+
+      #chat-input-box {
+        display: flex;
+        padding: 10px;
+        background: #fff;
+        border-top: 1px solid #eee;
+      }
+
+      #chat-input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        outline: none;
+        margin-right: 8px;
+      }
+
+      #chat-input-box button {
+        width: auto;
+        margin-top: 0;
+        padding: 8px 15px;
+        border-radius: 20px;
+      }
+
+      .bubble {
+        max-width: 80%;
+        margin: 8px 0;
+        padding: 10px 14px;
+        border-radius: 15px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .msg-user {
+        background: #667eea;
+        color: white;
+        align-self: flex-end;
+        margin-left: auto;
+        border-bottom-right-radius: 2px;
+      }
+
+      .msg-ai {
+        background: #e9e9eb;
+        color: #333;
+        align-self: flex-start;
+        border-bottom-left-radius: 2px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
+    <div class="container">
+      <h2>Dự đoán giá nhà</h2>
 
-<div class="container">
-    <h2>🏠 Dự đoán giá nhà</h2>
+      <form method="post">
+        <label>Diện tích (m²)</label>
+        <input type="number" name="area" placeholder="Ví dụ: 50" required />
 
-    <form method="post">
-        <label>Diện tích</label>
-        <input name="area" required>
-
-        <label>Số phòng</label>
-        <input name="rooms" required>
+        <label>Số phòng ngủ</label>
+        <input type="number" name="rooms" placeholder="Ví dụ: 2" required />
 
         <label>Số tầng</label>
-        <input name="floors" required>
+        <input type="number" name="floors" placeholder="Ví dụ: 1" required />
 
         <label>Khu vực</label>
         <select name="district">
-            <option value="A">A - Trung tâm</option>
-            <option value="B">B - Trung bình</option>
-            <option value="C">C - Xa</option>
+          <option value="A">Quận Trung tâm (A)</option>
+          <option value="B">Quận Nội thành (B)</option>
+          <option value="C">Ngoại thành (C)</option>
         </select>
 
-        <button type="submit">Dự đoán</button>
-    </form>
+        <button type="submit">Phân tích giá</button>
+      </form>
 
-    {% if result.error %}
-        <p class="error">{{ result.error }}</p>
-    {% endif %}
+      <!-- Block kết quả hiển thị khi có dữ liệu từ backend (Django/Flask/PHP) -->
+      {% if result.error %}
+      <p class="error">{{ result.error }}</p>
+      {% endif %} {% if result and not result.error %}
+      <div class="result">
+        <h3 style="margin-top: 0">Kết quả dự báo</h3>
+        <p><b>KNN:</b> {{ result.knn }} tỷ</p>
+        <p class="{% if best == result.bayes %}best{% endif %}">
+          Naive Bayes: {{ result.bayes }}
+        </p>
+        <p class="{% if best == result.id3 %}best{% endif %}">
+          Cây quyết định ID3: {{ result.id3 }}
+        </p>
+        <p class="{% if best == result.rule %}best{% endif %}">
+          Dựa trên luật: {{ result.rule }}
+        </p>
+      </div>
+      {% endif %}
+    </div>
 
-    {% if result and not result.error %}
-        <div class="result">
-            <h3>Kết quả</h3>
+    <!-- ================= CHATBOT ================= -->
+    <div
+      id="chat-button"
+      onclick="toggleChat()"
+      title="Trò chuyện với AI"
+    ></div>
 
-            <p><b>KNN:</b> {{ result.knn }}</p>
+    <div id="chat-box">
+      <div id="chat-header">
+        <span>Trợ lý AI</span>
+        <span onclick="toggleChat()" style="cursor: pointer; font-size: 20px"
+          >&times;</span
+        >
+      </div>
 
-            <p class="{% if best == result.bayes %}best{% endif %}">
-                Bayes: {{ result.bayes }}
-            </p>
-
-            <p class="{% if best == result.id3 %}best{% endif %}">
-                ID3: {{ result.id3 }}
-            </p>
-
-            <p class="{% if best == result.rule %}best{% endif %}">
-                Rule: {{ result.rule }}
-            </p>
+      <div id="chat-area" style="display: flex; flex-direction: column">
+        <div class="bubble msg-ai">
+          Xin chào! Tôi có thể giúp gì cho bạn về việc định giá nhà hôm nay?
         </div>
-    {% endif %}
-</div>
+      </div>
 
-</body>
+      <div id="chat-input-box">
+        <input
+          id="chat-input"
+          placeholder="Hỏi về khu vực, diện tích..."
+          autocomplete="off"
+        />
+        <button onclick="sendMsg()">Gửi</button>
+      </div>
+    </div>
+
+    <script>
+      function toggleChat() {
+        const box = document.getElementById("chat-box");
+        const isHidden =
+          box.style.display === "none" || box.style.display === "";
+        box.style.display = isHidden ? "flex" : "none";
+      }
+
+      function addMsg(text, type) {
+        const area = document.getElementById("chat-area");
+        const div = document.createElement("div");
+        div.className = `bubble ${type === "user" ? "msg-user" : "msg-ai"}`;
+        div.innerText = text;
+        area.appendChild(div);
+
+        // Tự động cuộn xuống tin nhắn mới nhất
+        area.scrollTop = area.scrollHeight;
+      }
+
+      // Sử dụng async để xử lý đợi phản hồi từ API
+      async function sendMsg() {
+        const input = document.getElementById("chat-input");
+        const msg = input.value.trim();
+
+        if (!msg) return;
+
+        // 1. Hiển thị tin nhắn của người dùng ngay lập tức
+        addMsg(msg, "user");
+        input.value = "";
+
+        try {
+          // 2. Gọi API thực tế
+          // Thay 'https://your-api-endpoint.com/chat' bằng đường dẫn API của bạn
+          const response = await fetch("http://127.0.0.1:5000/ask", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              // Thêm Authorization nếu API yêu cầu (Token/Key)
+              // 'Authorization': 'Bearer YOUR_TOKEN_HERE'
+            },
+            body: JSON.stringify({
+              question: msg,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("Không thể kết nối với máy chủ AI");
+          }
+
+          const data = await response.json();
+          console.log(data);
+          // 3. Hiển thị câu trả lời từ API
+          // Giả sử API trả về định dạng { "reply": "Nội dung phản hồi" }
+          const aiReply =
+            data.answer || "Xin lỗi, tôi không nhận được phản hồi phù hợp.";
+          addMsg(aiReply, "ai");
+        } catch (error) {
+          console.error("Lỗi:", error);
+          addMsg("Đã xảy ra lỗi khi kết nối. Vui lòng thử lại sau!", "ai");
+        }
+      }
+
+      // Xử lý phím Enter để gửi tin nhắn
+      document
+        .getElementById("chat-input")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            sendMsg();
+          }
+        });
+    </script>
+  </body>
 </html>

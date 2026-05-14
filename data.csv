@@ -1,4 +1,5 @@
 area,rooms,floors,district,price,label
+25,1,1,C,1.82,cheap
 95,5,5,B,9.41,expensive
 72,5,3,B,7.78,expensive
 40,2,4,A,6.79,expensive
@@ -58,7 +59,6 @@ area,rooms,floors,district,price,label
 57,1,5,C,3.89,medium
 58,6,4,B,8.35,expensive
 91,1,1,B,5.0,expensive
-25,1,1,C,1.82,cheap
 41,4,4,C,4.51,expensive
 73,1,2,A,6.8,expensive
 68,5,1,C,4.61,expensive
