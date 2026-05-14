@@ -56,7 +56,7 @@ Ngữ cảnh:
 Câu hỏi:
 {question}
 
-Trả lời ngắn gọn, rõ ràng có thể kèm một số tư vấn thêm về nhà ở cho khách hàng:
+Trả lời ngắn gọn, rõ ràng chỉ thêm một số câu từ cho hay hơn thôi:
 """
 
     response = client.chat.completions.create(
